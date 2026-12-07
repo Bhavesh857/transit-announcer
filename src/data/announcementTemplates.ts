@@ -14,6 +14,11 @@ export function readSectionCount(storage:Pick<Storage,'getItem'>=localStorage):n
   const count=Number(storage.getItem(SECTION_COUNT_KEY));
   return Number.isInteger(count)&&count>=1&&count<=100?count:INITIAL_SECTION_COUNT;
 }
+export function writeSectionCount(count:number,storage:Pick<Storage,'setItem'>=localStorage):number {
+  const safeCount=Math.min(100,Math.max(1,Math.trunc(count)));
+  storage.setItem(SECTION_COUNT_KEY,String(safeCount));
+  return safeCount;
+}
 export const LEGACY_STORAGE_KEYS = ['transit-announcer.values.v4','transit-announcer.values.v3','transit-announcer.values.v2','transit-announcer.values.v1'];
 
 export function normalizeValue(value: string): string { return value.trim().replace(/\s+/g, ' '); }
